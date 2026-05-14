@@ -1,0 +1,42 @@
+Project Overview
+I built a complete end-to-end computer vision pipeline for real-time object detection using YOLOv8 (You Only Look Once v8), a state-of-the-art deep learning model for object detection.
+
+Architecture & Workflow
+1. Model Training (work.py)
+
+Started with a pre-trained YOLOv8 nano model (yolov8n.pt) - a lightweight variant suitable for CPU inference
+Fine-tuned it on the COCO128 dataset (128 labeled images with bounding box annotations)
+Training configuration:
+10 epochs with batch size 16
+640x640 image resolution for model input
+Trained on CPU (configurable for GPU if available)
+The training process automatically generates validation metrics and saves the best weights
+
+
+2. Inference Layer
+
+webcam_detect.py - Real-time detection system:
+
+Captures frames from webcam at 1280x720 resolution
+Runs inference with 0.25 confidence threshold
+Calculates and displays FPS (frames per second) in real-time
+Saves annotated video output to webcam_output.mp4
+run_inference.py - Batch inference runner:
+
+Tests model on sample images from the dataset
+Supports live webcam demonstration
+Can export model to ONNX format for deployment
+
+
+3.Key Technical Decisions
+Nano model: Chose the smallest YOLOv8 variant for faster inference and lower computational requirements
+Confidence threshold: 0.25-0.5 to balance precision and recall
+Video codec: MP4V for compatibility and compression
+COCO128 dataset: Reliable, labeled dataset to validate the training pipeline
+
+
+
+4.Technologies Used
+Framework: Ultralytics YOLOv8 (PyTorch-based)
+Libraries: OpenCV (cv2) for video capture and frame processing
+Language: Python
